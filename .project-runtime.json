@@ -1,0 +1,53 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q posteriorfoundry",
+  "run_command": "python3 -B -m posteriorfoundry",
+  "workflow_checks": [
+    {
+      "workflow_id": "compile",
+      "command": "python3 -B -m posteriorfoundry compile"
+    },
+    {
+      "workflow_id": "likelihood",
+      "command": "python3 -B -m posteriorfoundry likelihood"
+    },
+    {
+      "workflow_id": "marginals",
+      "command": "python3 -B -m posteriorfoundry marginals"
+    },
+    {
+      "workflow_id": "flow",
+      "command": "python3 -B -m posteriorfoundry flow"
+    },
+    {
+      "workflow_id": "sample",
+      "command": "python3 -B -m posteriorfoundry sample"
+    },
+    {
+      "workflow_id": "mode",
+      "command": "python3 -B -m posteriorfoundry mode"
+    },
+    {
+      "workflow_id": "batch",
+      "command": "python3 -B -m posteriorfoundry batch"
+    },
+    {
+      "workflow_id": "fit",
+      "command": "python3 -B -m posteriorfoundry fit"
+    },
+    {
+      "workflow_id": "fit_prior",
+      "command": "python3 -B -m posteriorfoundry fit_prior"
+    },
+    {
+      "workflow_id": "invalid_scope",
+      "command": "python3 -B -m posteriorfoundry invalid_scope"
+    }
+  ]
+}

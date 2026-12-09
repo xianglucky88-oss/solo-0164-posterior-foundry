@@ -1,0 +1,480 @@
+{
+  "name": "solo-0164-posterior-foundry",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "posteriorfoundry.domain",
+      "responsibility": "定义变量及状态词表。",
+      "paths": [
+        "posteriorfoundry/domain.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.node",
+      "responsibility": "区分分类叶、互斥作用域乘积与混合节点。",
+      "paths": [
+        "posteriorfoundry/node.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.definition",
+      "responsibility": "捕获拥有独立参数生命期的电路定义。",
+      "paths": [
+        "posteriorfoundry/definition.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.ordering",
+      "responsibility": "生成稳定的后序并检查引用与环。",
+      "paths": [
+        "posteriorfoundry/ordering.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.scope",
+      "responsibility": "验证乘积分解性、加权和的作用域一致性与根变量覆盖。",
+      "paths": [
+        "posteriorfoundry/scope.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.probability",
+      "responsibility": "校验输入概率表并归一化学习后的计数。",
+      "paths": [
+        "posteriorfoundry/probability.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.instructions",
+      "responsibility": "承载已编码的叶与内部算子。",
+      "paths": [
+        "posteriorfoundry/instructions.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.lower",
+      "responsibility": "编译节点名、子指令索引与概率对数。",
+      "paths": [
+        "posteriorfoundry/lower.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.program",
+      "responsibility": "保存一次编译得到的只读执行计划。",
+      "paths": [
+        "posteriorfoundry/program.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.compile",
+      "responsibility": "将逻辑定义转换为可安全复用的推断计划。",
+      "paths": [
+        "posteriorfoundry/compile.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.logmath",
+      "responsibility": "处理零质量及极小非零质量的对数运算。",
+      "paths": [
+        "posteriorfoundry/logmath.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.evidence",
+      "responsibility": "将部分观测编码为变量状态坐标。",
+      "paths": [
+        "posteriorfoundry/inference/evidence.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.forward",
+      "responsibility": "以前向指令流计算每个子电路的证据似然。",
+      "paths": [
+        "posteriorfoundry/inference/forward.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.condition",
+      "responsibility": "拒绝零质量条件并保留一次完整的前向结果。",
+      "paths": [
+        "posteriorfoundry/inference/condition.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.branches",
+      "responsibility": "计算条件证据下每个混合分支的责任概率。",
+      "paths": [
+        "posteriorfoundry/inference/branches.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.flow",
+      "responsibility": "合并共享节点来自全部父路径的期望质量。",
+      "paths": [
+        "posteriorfoundry/inference/flow.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.leaf_states",
+      "responsibility": "从叶参数及观测还原条件状态分布。",
+      "paths": [
+        "posteriorfoundry/inference/leaf_states.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.posterior",
+      "responsibility": "收集变量的后验边缘分布。",
+      "paths": [
+        "posteriorfoundry/inference/posterior.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.likelihood",
+      "responsibility": "提供可以表示零概率的对数似然查询。",
+      "paths": [
+        "posteriorfoundry/inference/likelihood.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.choice",
+      "responsibility": "以正质量候选执行概率抽样。",
+      "paths": [
+        "posteriorfoundry/inference/choice.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.sampling",
+      "responsibility": "沿着与观测相容的分支采样完整状态。",
+      "paths": [
+        "posteriorfoundry/inference/sampling.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.learning.counts",
+      "responsibility": "存储并累加每条观测提供的叶和分支统计量。",
+      "paths": [
+        "posteriorfoundry/learning/counts.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.learning.reestimate",
+      "responsibility": "从期望计数发布新参数并重建对应指令表。",
+      "paths": [
+        "posteriorfoundry/learning/reestimate.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.learning.fit",
+      "responsibility": "迭代更新模型并记录每个版本的批量似然。",
+      "paths": [
+        "posteriorfoundry/learning/fit.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.enumerate",
+      "responsibility": "在显式状态空间预算内搜索联合最可能赋值。",
+      "paths": [
+        "posteriorfoundry/inference/enumerate.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inspect",
+      "responsibility": "暴露编译布局与共享节点的父引用数。",
+      "paths": [
+        "posteriorfoundry/inspect.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.batch",
+      "responsibility": "提供保留输入行序的流式似然查询。",
+      "paths": [
+        "posteriorfoundry/inference/batch.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.example",
+      "responsibility": "生成具有共享叶及部分观测的离线示例。",
+      "paths": [
+        "posteriorfoundry/example.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.inference.trace",
+      "responsibility": "定义一次条件推断保留的证据和数值记录。",
+      "paths": [
+        "posteriorfoundry/inference/trace.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.__init__",
+      "responsibility": "集中暴露面向调用者的定义及查询入口。",
+      "paths": [
+        "posteriorfoundry/__init__.py"
+      ]
+    },
+    {
+      "id": "posteriorfoundry.__main__",
+      "responsibility": "以标准输入样例展示各阶段输出。",
+      "paths": [
+        "posteriorfoundry/__main__.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "compile",
+      "name": "compile",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "发布后序、作用域及父引用数",
+      "failure": "子图不可达或引用循环即拒绝",
+      "verification": "python3 -B -m posteriorfoundry compile",
+      "steps": [
+        "装载 compile 样例的公开输入",
+        "发布后序、作用域及父引用数"
+      ],
+      "module_ids": [
+        "posteriorfoundry.definition",
+        "posteriorfoundry.ordering",
+        "posteriorfoundry.scope",
+        "posteriorfoundry.lower",
+        "posteriorfoundry.inspect"
+      ]
+    },
+    {
+      "id": "likelihood",
+      "name": "likelihood",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "计算部分观测的对数概率",
+      "failure": "未知观测变量被拒绝",
+      "verification": "python3 -B -m posteriorfoundry likelihood",
+      "steps": [
+        "装载 likelihood 样例的公开输入",
+        "计算部分观测的对数概率"
+      ],
+      "module_ids": [
+        "posteriorfoundry.inference.evidence",
+        "posteriorfoundry.inference.forward",
+        "posteriorfoundry.logmath",
+        "posteriorfoundry.inference.likelihood"
+      ]
+    },
+    {
+      "id": "marginals",
+      "name": "marginals",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "按键恢复变量后验分布",
+      "failure": "零质量证据不能条件化",
+      "verification": "python3 -B -m posteriorfoundry marginals",
+      "steps": [
+        "装载 marginals 样例的公开输入",
+        "按键恢复变量后验分布"
+      ],
+      "module_ids": [
+        "posteriorfoundry.inference.condition",
+        "posteriorfoundry.inference.forward",
+        "posteriorfoundry.inference.flow",
+        "posteriorfoundry.inference.posterior"
+      ]
+    },
+    {
+      "id": "flow",
+      "name": "flow",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "共享叶合并两条父路径的概率质量",
+      "failure": "重复或遗漏一条父路径会破坏后验",
+      "verification": "python3 -B -m posteriorfoundry flow",
+      "steps": [
+        "装载 flow 样例的公开输入",
+        "共享叶合并两条父路径的概率质量"
+      ],
+      "module_ids": [
+        "posteriorfoundry.inference.forward",
+        "posteriorfoundry.inference.branches",
+        "posteriorfoundry.inference.flow",
+        "posteriorfoundry.inspect"
+      ]
+    },
+    {
+      "id": "sample",
+      "name": "sample",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "抽取与证据一致的完整赋值",
+      "failure": "不存在相容赋值时拒绝",
+      "verification": "python3 -B -m posteriorfoundry sample",
+      "steps": [
+        "装载 sample 样例的公开输入",
+        "抽取与证据一致的完整赋值"
+      ],
+      "module_ids": [
+        "posteriorfoundry.inference.condition",
+        "posteriorfoundry.inference.branches",
+        "posteriorfoundry.inference.leaf_states",
+        "posteriorfoundry.inference.choice",
+        "posteriorfoundry.inference.sampling"
+      ]
+    },
+    {
+      "id": "mode",
+      "name": "mode",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "返回联合概率最大的合法赋值",
+      "failure": "状态空间超预算时拒绝",
+      "verification": "python3 -B -m posteriorfoundry mode",
+      "steps": [
+        "装载 mode 样例的公开输入",
+        "返回联合概率最大的合法赋值"
+      ],
+      "module_ids": [
+        "posteriorfoundry.inference.condition",
+        "posteriorfoundry.inference.enumerate",
+        "posteriorfoundry.inference.likelihood"
+      ]
+    },
+    {
+      "id": "batch",
+      "name": "batch",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "流式保留各记录的顺序和分数",
+      "failure": "非法观测时给出错误",
+      "verification": "python3 -B -m posteriorfoundry batch",
+      "steps": [
+        "装载 batch 样例的公开输入",
+        "流式保留各记录的顺序和分数"
+      ],
+      "module_ids": [
+        "posteriorfoundry.inference.batch",
+        "posteriorfoundry.inference.evidence",
+        "posteriorfoundry.inference.forward",
+        "posteriorfoundry.inference.likelihood"
+      ]
+    },
+    {
+      "id": "fit",
+      "name": "fit",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "保留参数版本与批似然轨迹",
+      "failure": "训练观测不可能时拒绝更新",
+      "verification": "python3 -B -m posteriorfoundry fit",
+      "steps": [
+        "装载 fit 样例的公开输入",
+        "保留参数版本与批似然轨迹"
+      ],
+      "module_ids": [
+        "posteriorfoundry.learning.fit",
+        "posteriorfoundry.learning.counts",
+        "posteriorfoundry.inference.flow",
+        "posteriorfoundry.learning.reestimate"
+      ]
+    },
+    {
+      "id": "fit_prior",
+      "name": "fit_prior",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "使用先验平滑参数后的拟合轨迹",
+      "failure": "非有限先验权重被拒绝",
+      "verification": "python3 -B -m posteriorfoundry fit_prior",
+      "steps": [
+        "装载 fit_prior 样例的公开输入",
+        "使用先验平滑参数后的拟合轨迹"
+      ],
+      "module_ids": [
+        "posteriorfoundry.learning.counts",
+        "posteriorfoundry.learning.reestimate",
+        "posteriorfoundry.probability",
+        "posteriorfoundry.learning.fit"
+      ]
+    },
+    {
+      "id": "invalid_scope",
+      "name": "invalid_scope",
+      "entry": "posteriorfoundry/__main__.py",
+      "success": "检测乘积节点跨子树的重叠变量",
+      "failure": "非法作用域不能编译",
+      "verification": "python3 -B -m posteriorfoundry invalid_scope",
+      "steps": [
+        "装载 invalid_scope 样例的公开输入",
+        "检测乘积节点跨子树的重叠变量"
+      ],
+      "module_ids": [
+        "posteriorfoundry.definition",
+        "posteriorfoundry.ordering",
+        "posteriorfoundry.scope",
+        "posteriorfoundry.compile"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "compile",
+        "description": "发布后序、作用域及父引用数",
+        "workflow_ids": [
+          "compile"
+        ]
+      },
+      {
+        "id": "likelihood",
+        "description": "计算部分观测的对数概率",
+        "workflow_ids": [
+          "likelihood"
+        ]
+      },
+      {
+        "id": "marginals",
+        "description": "按键恢复变量后验分布",
+        "workflow_ids": [
+          "marginals"
+        ]
+      },
+      {
+        "id": "flow",
+        "description": "共享叶合并两条父路径的概率质量",
+        "workflow_ids": [
+          "flow"
+        ]
+      },
+      {
+        "id": "sample",
+        "description": "抽取与证据一致的完整赋值",
+        "workflow_ids": [
+          "sample"
+        ]
+      },
+      {
+        "id": "mode",
+        "description": "返回联合概率最大的合法赋值",
+        "workflow_ids": [
+          "mode"
+        ]
+      },
+      {
+        "id": "batch",
+        "description": "流式保留各记录的顺序和分数",
+        "workflow_ids": [
+          "batch"
+        ]
+      },
+      {
+        "id": "fit",
+        "description": "保留参数版本与批似然轨迹",
+        "workflow_ids": [
+          "fit"
+        ]
+      },
+      {
+        "id": "fit_prior",
+        "description": "使用先验平滑参数后的拟合轨迹",
+        "workflow_ids": [
+          "fit_prior"
+        ]
+      },
+      {
+        "id": "invalid_scope",
+        "description": "检测乘积节点跨子树的重叠变量",
+        "workflow_ids": [
+          "invalid_scope"
+        ]
+      }
+    ]
+  }
+}
