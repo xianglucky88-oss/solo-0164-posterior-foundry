@@ -6,6 +6,15 @@ ZERO = -inf
 def safe_log(value):
     return log(value) if value else ZERO
 
+def logaddexp(left, right):
+    """两个对数质量的稳定求和，保留负无穷零。"""
+    if left == ZERO:
+        return right
+    if right == ZERO:
+        return left
+    largest = max(left, right)
+    return largest + log(exp(left - largest) + exp(right - largest))
+
 def logsumexp(values):
     values = tuple(values)
     largest = max(values, default=ZERO)
