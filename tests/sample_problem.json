@@ -1,0 +1,96 @@
+{
+  "budget": 12,
+  "samples": [
+    {
+      "sample_id": "alpha",
+      "attributes": [
+        {"name": "tone", "values": ["bright", "dull"]},
+        {"name": "surface", "values": ["smooth", "rough"]},
+        {"name": "shape", "values": ["round", "long"]}
+      ],
+      "priors": [
+        {"scope": ["tone"], "table": {"bright": "3/5", "dull": "2/5"}},
+        {"scope": ["surface"], "table": {"smooth": "7/10", "rough": "3/10"}},
+        {"scope": ["shape"], "table": {"round": "1/2", "long": "1/2"}}
+      ],
+      "evidence": [{"tone": "bright"}]
+    },
+    {
+      "sample_id": "beta",
+      "attributes": [
+        {"name": "grade", "values": ["ok", "bad"]},
+        {"name": "mark", "values": ["present", "absent"]}
+      ],
+      "priors": [
+        {"scope": ["grade"], "table": {"ok": "4/5", "bad": "1/5"}},
+        {"scope": ["mark", "grade"], "table": {
+          "present|ok": "3/10",
+          "present|bad": "9/10",
+          "absent|ok": "7/10",
+          "absent|bad": "1/10"
+        }}
+      ],
+      "evidence": []
+    }
+  ],
+  "tests": [
+    {
+      "name": "visual",
+      "cost": 5,
+      "readings": [
+        {"name": "clean", "any_of": [{"tone": "bright", "surface": "smooth"}]},
+        {"name": "suspicious", "any_of": [
+          {"tone": "dull"},
+          {"surface": "rough"}
+        ]}
+      ]
+    },
+    {
+      "name": "gauge",
+      "cost": 7,
+      "readings": [
+        {"name": "roundish", "any_of": [{"shape": "round"}]},
+        {"name": "longish", "any_of": [{"shape": "long"}]}
+      ]
+    },
+    {
+      "name": "mark_test",
+      "cost": 3,
+      "readings": [
+        {"name": "seen", "any_of": [{"mark": "present"}]},
+        {"name": "missed", "any_of": [{"mark": "absent"}]}
+      ]
+    }
+  ],
+  "classifiers": [
+    {
+      "sample_id": "alpha",
+      "attribute": "shape",
+      "costs": {
+        "round": {"round": 0, "long": 4},
+        "long": {"round": 6, "long": 0}
+      }
+    },
+    {
+      "sample_id": "beta",
+      "attribute": "grade",
+      "costs": {
+        "ok": {"ok": 0, "bad": 9},
+        "bad": {"ok": 5, "bad": 0}
+      }
+    }
+  ],
+  "plan": {
+    "root": "start",
+    "nodes": [
+      {"id": "start", "kind": "test", "sample": "alpha", "test": "visual",
+       "branches": {"clean": "measure", "suspicious": "leaf_a"}},
+      {"id": "measure", "kind": "test", "sample": "alpha", "test": "gauge",
+       "branches": {"roundish": "mark", "longish": "mark"}},
+      {"id": "mark", "kind": "test", "sample": "beta", "test": "mark_test",
+       "branches": {"seen": "leaf_b", "missed": "leaf_b"}},
+      {"id": "leaf_a", "kind": "leaf"},
+      {"id": "leaf_b", "kind": "leaf"}
+    ]
+  }
+}
