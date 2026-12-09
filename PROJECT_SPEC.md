@@ -38,6 +38,10 @@
 - `posteriorfoundry/inspect.py` — 暴露编译布局与共享节点的父引用数。
 - `posteriorfoundry/inference/batch.py` — 提供保留输入行序的流式似然查询。
 - `posteriorfoundry/example.py` — 生成具有共享叶及部分观测的离线示例。
+- `posteriorfoundry/recipes.py` — 配方选项身份词表、位置绑定校验、按身份汇总计数与共享权重发布。
+- `posteriorfoundry/learning/shared.py` — 集中式配方共享 EM 轮内核与 `fit_shared` 结果轨迹。
+- `posteriorfoundry/learning/stations.py` — 工作端站点统计消息、多站合并与 `fit_stations` 同步联邦训练。
+- `posteriorfoundry/learning/recipe.py` / `posteriorfoundry/learning/federated.py` — 上述能力的模块路径别名。
 - `posteriorfoundry/inference/trace.py` — 定义一次条件推断保留的证据和数值记录。
 - `posteriorfoundry/__init__.py` — 集中暴露面向调用者的定义及查询入口。
 - `posteriorfoundry/__main__.py` — 以标准输入样例展示各阶段输出。
@@ -57,6 +61,7 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `batch`：流式保留各记录的顺序和分数。非法观测时给出错误。
 - `fit`：保留参数版本与批似然轨迹。训练观测不可能时拒绝更新。
 - `fit_prior`：使用先验平滑参数后的拟合轨迹。非有限先验权重被拒绝。
+- `shared_fit`：同一配方在多个电路位置按选项身份共享权重；拆站、换到达顺序或置空站与集中参考逐轮对齐（权重与逐样本平均对数似然误差 ≤ 1e-9）。缺项或选项重复给出明确错误。
 - `invalid_scope`：检测乘积节点跨子树的重叠变量。非法作用域不能编译。
 
 公开工作流使用离线样例。测试套件延期。

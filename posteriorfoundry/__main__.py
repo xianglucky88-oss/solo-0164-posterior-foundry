@@ -6,13 +6,13 @@ from . import Definition, Product, compile_circuit, fit, log_likelihood, margina
 from .inference.batch import score_records
 from .inference.condition import condition
 from .inference.enumerate import mode
-from .example import example
+from .example import example, shared_recipe_report
 from .inference.flow import reverse
 from .inspect import describe
 from .inference.sampling import samples
 
 CASES = ('compile', 'likelihood', 'marginals', 'flow', 'sample', 'mode', 'batch',
-         'fit', 'fit_prior', 'invalid_scope')
+         'fit', 'fit_prior', 'invalid_scope', 'shared_fit')
 
 def run(case):
     program = example()
@@ -39,6 +39,8 @@ def run(case):
     if case in ('fit', 'fit_prior'):
         updated, history = fit(program, data, 3, pseudocount=.2 if case == 'fit_prior' else 0)
         return {'history': history, 'marginals': marginals(updated, evidence)}
+    if case == 'shared_fit':
+        return shared_recipe_report()
     nodes = dict(program.definition.nodes)
     nodes['high'] = Product(('bright', 'dull', 'smooth', 'shape'))
     nodes['low'] = Product(('dull', 'rough', 'shape'))
