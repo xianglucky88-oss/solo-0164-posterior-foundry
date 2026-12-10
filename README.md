@@ -20,6 +20,16 @@ python3 -B -m posteriorfoundry
 - `fit`：保留参数版本与批似然轨迹
 - `fit_prior`：使用先验平滑参数后的拟合轨迹
 - `invalid_scope`：检测乘积节点跨子树的重叠变量
+- `dependence`：在二叉属性树上计算两组属性条件联合后验与边缘乘积的平方欧氏距离，多站证据按样品与版本合并
+
+## 联合依赖距离
+
+调用方通过 `build_vtree` 提供二叉属性树，`validate_contract` 校验每个乘积节点
+的作用域是否等于某个树节点的叶集、两个子电路是否对齐其左右子树（次序可交换）。
+`dependency_distance(program, tree, group_a, group_b, evidence)` 对两个互不重叠
+的属性组返回平方欧氏距离，内部以冻结权重的精确有理数沿树收缩，不展开完整联合表；
+多站场景用 `batch_dependency_distance` 按样品与观测版本匹配、同值去重，并把异值
+冲突与零质量证据分流到独立通道，冲突样品不影响其他样品。
 
 ## 库入口
 

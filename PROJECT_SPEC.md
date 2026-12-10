@@ -39,6 +39,13 @@
 - `posteriorfoundry/inference/batch.py` — 提供保留输入行序的流式似然查询。
 - `posteriorfoundry/example.py` — 生成具有共享叶及部分观测的离线示例。
 - `posteriorfoundry/inference/trace.py` — 定义一次条件推断保留的证据和数值记录。
+- `posteriorfoundry/vtree.py` — 定义二叉属性树并校验乘积节点的树契约。
+- `posteriorfoundry/inference/exact.py` — 提取冻结权重的精确有理数电路与边缘化视图。
+- `posteriorfoundry/inference/contraction.py` — 在属性树上做多副本张量收缩而不展开联合表。
+- `posteriorfoundry/inference/dependence.py` — 交付条件联合后验与边缘乘积的平方欧氏距离。
+- `posteriorfoundry/inference/stations.py` — 按样品与观测版本合并多站证据并分流冲突与零质量。
+- `posteriorfoundry/inference/dependence_batch.py` — 串联合并、分流与批量联合依赖查询。
+- `posteriorfoundry/dependence_example.py` — 生成满足树契约的联合依赖示例电路。
 - `posteriorfoundry/__init__.py` — 集中暴露面向调用者的定义及查询入口。
 - `posteriorfoundry/__main__.py` — 以标准输入样例展示各阶段输出。
 
@@ -58,5 +65,6 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `fit`：保留参数版本与批似然轨迹。训练观测不可能时拒绝更新。
 - `fit_prior`：使用先验平滑参数后的拟合轨迹。非有限先验权重被拒绝。
 - `invalid_scope`：检测乘积节点跨子树的重叠变量。非法作用域不能编译。
+- `dependence`：在二叉属性树上交付两组属性条件联合后验与边缘乘积的平方欧氏距离，多站证据按样品与版本合并，冲突与零质量分别分流。
 
 公开工作流使用离线样例。测试套件延期。
