@@ -30,6 +30,9 @@
 - `posteriorfoundry/inference/posterior.py` — 收集变量的后验边缘分布。
 - `posteriorfoundry/inference/likelihood.py` — 提供可以表示零概率的对数似然查询。
 - `posteriorfoundry/inference/choice.py` — 以正质量候选执行概率抽样。
+- `posteriorfoundry/inference/scenarios.py` — 按查询身份独立无放回交付去重场景，汇总多分支权重，报告未抽取集合上的条件概率、耗尽状态与可恢复快照。
+- `posteriorfoundry/inference/recheck.py` — 质检复核补取入口的稳定别名路径。
+- `posteriorfoundry/inference/without_replacement.py` — 无放回抽样入口的稳定别名路径。
 - `posteriorfoundry/inference/sampling.py` — 沿着与观测相容的分支采样完整状态。
 - `posteriorfoundry/learning/counts.py` — 存储并累加每条观测提供的叶和分支统计量。
 - `posteriorfoundry/learning/reestimate.py` — 从期望计数发布新参数并重建对应指令表。
@@ -53,6 +56,7 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `marginals`：按键恢复变量后验分布。零质量证据不能条件化。
 - `flow`：共享叶合并两条父路径的概率质量。重复或遗漏一条父路径会破坏后验。
 - `sample`：抽取与证据一致的完整赋值。不存在相容赋值时拒绝。
+- `recheck`：多查询分批交错无放回补取去重场景；每份交付给出未抽取集合上的条件概率，末份标记耗尽，快照恢复后顺序与概率不变。
 - `mode`：返回联合概率最大的合法赋值。状态空间超预算时拒绝。
 - `batch`：流式保留各记录的顺序和分数。非法观测时给出错误。
 - `fit`：保留参数版本与批似然轨迹。训练观测不可能时拒绝更新。

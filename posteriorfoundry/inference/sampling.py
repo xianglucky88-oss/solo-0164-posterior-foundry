@@ -4,6 +4,9 @@ from .choice import choose
 from .condition import condition
 from ..instructions import LeafOp, ProductOp
 from .leaf_states import posterior_states
+from .scenarios import samples_without_replacement
+
+__all__ = ('samples', 'samples_without_replacement')
 
 def samples(program, evidence, count, rng):
     if isinstance(count, bool) or not isinstance(count, int) or count < 0:
