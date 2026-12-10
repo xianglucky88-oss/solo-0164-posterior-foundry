@@ -2,6 +2,7 @@
 from ..inference.flow import reverse
 from ..instructions import LeafOp, MixtureOp
 from ..inference.leaf_states import posterior_states
+from ..logmath import accurate_multiply, accurate_sum
 
 def empty_counts(program):
     totals = {}
@@ -17,9 +18,9 @@ def add_counts(program, observed, scores, totals):
     for i, counts in totals.items():
         op = program.operations[i]
         if isinstance(op, LeafOp):
-            weights = (value * visits[i] for value in posterior_states(op, observed))
+            weights = (accurate_multiply(visits[i], value)
+                       for value in posterior_states(op, observed))
         else:
             weights = branches[i]
         for j, value in enumerate(weights):
-            counts[j] += value
-
+            counts[j] = accurate_sum((counts[j], value))

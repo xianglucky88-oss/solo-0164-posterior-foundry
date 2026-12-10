@@ -3,6 +3,7 @@ from .condition import condition
 from .flow import reverse
 from ..instructions import LeafOp
 from .leaf_states import posterior_states
+from ..logmath import accurate_multiply, accurate_sum
 
 def marginals(program, evidence):
     observed, scores = condition(program, evidence)
@@ -11,6 +12,6 @@ def marginals(program, evidence):
     for op, mass in zip(program.operations, visits):
         if isinstance(op, LeafOp) and mass:
             for i, probability in enumerate(posterior_states(op, observed)):
-                totals[op.variable][i] += mass * probability
+                contribution = accurate_multiply(mass, probability)
+                totals[op.variable][i] = accurate_sum((totals[op.variable][i], contribution))
     return {name: dict(zip(program.variables[name].states, counts)) for name, counts in totals.items()}
-
