@@ -10,9 +10,10 @@ from .example import example
 from .inference.flow import reverse
 from .inspect import describe
 from .inference.sampling import samples
+from .trajectory.demo import run_self_check, run_fit_demo
 
 CASES = ('compile', 'likelihood', 'marginals', 'flow', 'sample', 'mode', 'batch',
-         'fit', 'fit_prior', 'invalid_scope')
+         'fit', 'fit_prior', 'invalid_scope', 'trajectory', 'trajectory_fit')
 
 def run(case):
     program = example()
@@ -39,6 +40,10 @@ def run(case):
     if case in ('fit', 'fit_prior'):
         updated, history = fit(program, data, 3, pseudocount=.2 if case == 'fit_prior' else 0)
         return {'history': history, 'marginals': marginals(updated, evidence)}
+    if case == 'trajectory':
+        return run_self_check()
+    if case == 'trajectory_fit':
+        return run_fit_demo()
     nodes = dict(program.definition.nodes)
     nodes['high'] = Product(('bright', 'dull', 'smooth', 'shape'))
     nodes['low'] = Product(('dull', 'rough', 'shape'))
